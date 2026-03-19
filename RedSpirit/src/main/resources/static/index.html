@@ -1,0 +1,387 @@
+﻿<!-- File: src/main/resources/static/index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="红色精神实践展示平台 - 传承红色基因，赓续红色血脉">
+    <meta name="keywords" content="红色精神,红色文化,红色教育,红色实践">
+    <title>红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ============ 导航栏 ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item" id="nav-submit">
+                        <a class="nav-link" href="javascript:void(0);" onclick="handleSubmitClick()">我要投稿</a>
+                    </li>
+                    <li class="nav-item d-none" id="nav-admin">
+                        <a class="nav-link" href="javascript:void(0);" onclick="handleAdminClick()">后台管理</a>
+                    </li>
+                </ul>
+                <!-- 未登录状态 -->
+                <div id="auth-buttons" class="d-flex gap-2">
+                    <button type="button" class="btn btn-login btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i>登录
+                    </button>
+                    <button type="button" class="btn btn-register btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus me-1"></i>注册
+                    </button>
+                </div>
+                <!-- 已登录状态 -->
+                <div id="user-info" class="d-none align-items-center gap-2">
+                    <span class="text-light"><i class="fas fa-user-circle me-1"></i>你好，<strong
+                            id="display-username">用户</strong></span>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>退出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ 登录模态框 ============ -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="fas fa-user-circle me-2"></i>用户登录
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">用户名 / 邮箱</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="请输入用户名或邮箱"
+                                    required>
+                            </div>
+                            <div class="invalid-feedback">请输入用户名或邮箱</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码"
+                                    required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="loginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">请输入密码</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">记住我</label>
+                            <a href="javascript:void(0);" class="float-end text-decoration-none forgot-password"
+                                onclick="showForgotPasswordModal()">忘记密码？</a>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>立即登录
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">还没有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#registerModal"
+                        data-bs-dismiss="modal">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 注册模态框 ============ -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>用户注册
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" novalidate>
+                        <div class="mb-3">
+                            <label for="regUsername" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="regUsername" placeholder="请输入用户名（3-16位字符）"
+                                    required minlength="3" maxlength="16">
+                                <span class="input-group-text validation-icon" id="regUsernameIcon"></span>
+                            </div>
+                            <div class="invalid-feedback" id="regUsernameError">用户名长度需为3-16位字符</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">邮箱</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="regEmail" placeholder="请输入邮箱地址" required>
+                                <span class="input-group-text validation-icon" id="regEmailIcon"></span>
+                            </div>
+                            <div class="invalid-feedback" id="regEmailError">请输入有效的邮箱地址（如：example@domain.com）</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regPassword" placeholder="请输入密码（至少6位）"
+                                    required minlength="6">
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <span class="input-group-text validation-icon" id="regPasswordIcon"></span>
+                            </div>
+                            <div class="invalid-feedback" id="regPasswordError">密码长度至少6位</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">确认密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regConfirmPassword"
+                                    placeholder="请再次输入密码" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <span class="input-group-text validation-icon" id="regConfirmPasswordIcon"></span>
+                            </div>
+                            <div class="invalid-feedback" id="regConfirmPasswordError">两次输入的密码不一致</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regRole" class="form-label">注册身份</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                                <select class="form-select" id="regRole" required>
+                                    <option value="user" selected>普通用户（可投稿）</option>
+                                    <option value="admin">管理员（可审核）</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                我已阅读并同意 <a href="terms.html" target="_blank" class="text-decoration-none">《用户协议》</a> 和
+                                <a href="privacy.html" target="_blank" class="text-decoration-none">《隐私政策》</a>
+                            </label>
+                            <div class="invalid-feedback">请阅读并同意用户协议</div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>立即注册
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">已有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#loginModal"
+                        data-bs-dismiss="modal">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 忘记密码模态框 ============ -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">
+                        <i class="fas fa-key me-2"></i>忘记密码
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="关闭"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-database fa-3x text-primary mb-3"
+                        style="color: var(--primary-color) !important;"></i>
+                    <h5 class="mb-3">密码找回提示</h5>
+                    <p class="text-muted mb-3">这只是一个课程设计项目 😊</p>
+                    <p class="text-muted mb-2">如果您忘记了密码，可以：</p>
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span><i class="fas fa-check me-2 text-success"></i>直接去数据库查看您的账号信息</span>
+                        <span><i class="fas fa-redo me-2 text-info"></i>或者重新注册一个新账号</span>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary-red" data-bs-dismiss="modal">我知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Hero 轮播图区域 ============ -->
+    <section class="hero-section" id="hero">
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="assets/carousel1.png" alt="传承红色基因" class="d-block w-100">
+                </div>
+                <div class="carousel-item">
+                    <img src="assets/carousel2.png" alt="砥砺奋进新时代" class="d-block w-100">
+                </div>
+                <div class="carousel-item">
+                    <img src="assets/carousel3.png" alt="青春奉献时代担当" class="d-block w-100">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+        <!-- 遮罩层和标语 -->
+        <div class="hero-overlay">
+            <h1 class="hero-title">传承红色基因，赓续红色血脉</h1>
+            <p class="hero-subtitle">记录时代精神，传递中国力量</p>
+        </div>
+    </section>
+
+    <!-- ============ 平台特色区域 ============ -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>平台特色</h2>
+                <p>专业、权威、全面的红色精神实践展示平台</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4>权威发布</h4>
+                        <p>官方认证的红色精神案例发布渠道，确保内容真实可靠，具有教育意义和传播价值。</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>广泛征集</h4>
+                        <p>面向全社会征集优秀红色实践案例，涵盖医疗、教育、企业等多个领域，展现时代风采。</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>严格审核</h4>
+                        <p>专业团队严格把关，确保每一个案例都经过认真审核，真实反映红色精神的时代内涵。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 最新案例展示区域 ============ -->
+    <section class="showcase-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>最新红色实践</h2>
+                <p>探索各行各业践行红色精神的生动实践</p>
+            </div>
+            <!-- JS 渲染容器 -->
+            <div id="case-list" class="row">
+                <!-- 案例卡片将通过 JavaScript 动态渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有 | 传承红色基因，赓续红色血脉</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Axios CDN (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.2/axios.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+
+    <script>
+        // 显示忘记密码模态框
+        function showForgotPasswordModal() {
+            // 先关闭登录模态框
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) loginModal.hide();
+
+            // 显示忘记密码模态框
+            const forgotModal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+            forgotModal.show();
+        }
+    </script>
+</body>
+
+</html>

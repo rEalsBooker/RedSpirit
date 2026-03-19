@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="隐私政策 - 红色精神实践展示平台">
+    <title>隐私政策 - 红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .content-section {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            min-height: calc(100vh - 300px);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            padding: 40px;
+        }
+
+        .content-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .update-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .content-card h4 {
+            color: var(--primary-dark);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .content-card p,
+        .content-card li {
+            line-height: 1.9;
+            color: #555;
+        }
+
+        .content-card ul {
+            padding-left: 20px;
+        }
+
+        .content-card li {
+            margin-bottom: 8px;
+        }
+
+        .data-table {
+            margin: 20px 0;
+        }
+
+        .data-table th {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .privacy-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge-collect {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-use {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-store {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .fun-note {
+            background: #f0fdf4;
+            border: 1px dashed #22c55e;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        .fun-note i {
+            color: #22c55e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="submit.html">我要投稿</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-user-shield me-2"></i>隐私政策</h1>
+            <p>我们如何保护你的个人信息</p>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="content-card">
+                        <h2><i class="fas fa-lock me-2"></i>隐私政策</h2>
+                        <p class="update-date"><i class="fas fa-calendar-alt me-1"></i>最后更新日期：2025年12月</p>
+
+                        <p>
+                            我们非常重视你的隐私！虽然这只是一个课设项目，但我们还是认真对待每一份数据。
+                            下面来说说我们会收集哪些信息，以及怎么使用它们。
+                        </p>
+
+                        <h4><i class="fas fa-database me-2"></i>1. 我们收集的信息</h4>
+                        <p>当你使用本平台时，我们可能会收集以下信息：</p>
+
+                        <table class="table table-bordered data-table">
+                            <thead>
+                                <tr>
+                                    <th>信息类型</th>
+                                    <th>具体内容</th>
+                                    <th>用途</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="privacy-badge badge-collect">注册信息</span></td>
+                                    <td>用户名、邮箱、密码（加密存储）</td>
+                                    <td>用于账号登录和身份识别</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="privacy-badge badge-use">投稿内容</span></td>
+                                    <td>案例标题、正文、图片、视频</td>
+                                    <td>用于展示在平台上</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="privacy-badge badge-store">操作记录</span></td>
+                                    <td>登录时间、投稿记录</td>
+                                    <td>用于系统审计和问题排查</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4><i class="fas fa-cogs me-2"></i>2. 信息的使用</h4>
+                        <ul>
+                            <li>你的用户名会在投稿案例中显示（作为作者）</li>
+                            <li>邮箱用于账号关联，不会公开显示</li>
+                            <li>密码经过加密存储，连我们自己都看不到（真的）</li>
+                            <li>你投稿的内容会在审核通过后公开展示</li>
+                        </ul>
+
+                        <h4><i class="fas fa-share-alt me-2"></i>3. 信息共享</h4>
+                        <p>
+                            放心，我们不会把你的信息卖给任何人！主要是因为：
+                        </p>
+                        <ul>
+                            <li>这只是个课设，我们没有商业目的</li>
+                            <li>你的数据对我们来说主要是......作业素材 📝</li>
+                            <li>我们也不认识什么数据贩子（并且也不想认识）</li>
+                        </ul>
+
+                        <h4><i class="fas fa-shield-alt me-2"></i>4. 信息安全</h4>
+                        <p>我们采取了一些措施来保护你的数据：</p>
+                        <ul>
+                            <li>密码使用加密算法存储，不是明文</li>
+                            <li>Session 用于保持登录状态</li>
+                            <li>数据库......嗯，跑在本地或者学校服务器上</li>
+                        </ul>
+                        <p>
+                            <em>温馨提示：由于是课设项目，安全措施可能不如专业网站完善，请不要在本平台使用重要密码 😅</em>
+                        </p>
+
+                        <h4><i class="fas fa-cookie-bite me-2"></i>5. Cookie 使用</h4>
+                        <p>
+                            我们使用 Cookie 和 LocalStorage 来：
+                        </p>
+                        <ul>
+                            <li>保持你的登录状态</li>
+                            <li>记住你的用户名（如果你勾选了"记住我"）</li>
+                            <li>没有了，就这些（我们很克制的）</li>
+                        </ul>
+
+                        <h4><i class="fas fa-user-cog me-2"></i>6. 你的权利</h4>
+                        <ul>
+                            <li><strong>查看：</strong>你可以在个人中心查看自己的投稿记录</li>
+                            <li><strong>删除：</strong>如果想删除账号，请联系管理员（虽然我们可能会有点懵）</li>
+                            <li><strong>修改：</strong>投稿内容可以......好像还不能改，这个功能待开发 🚧</li>
+                        </ul>
+
+                        <h4><i class="fas fa-child me-2"></i>7. 未成年人保护</h4>
+                        <p>
+                            本平台面向高校学生，一般都是成年人吧。如果你未满 18 岁，
+                            请在爸妈知情的情况下使用（虽然他们可能也不太懂这是啥）。
+                        </p>
+
+                        <h4><i class="fas fa-sync me-2"></i>8. 政策更新</h4>
+                        <p>
+                            我们可能会更新这份隐私政策，主要是答辩前或者被老师指出问题的时候。
+                            更新后继续使用就表示你同意新政策啦~
+                        </p>
+
+                        <div class="fun-note">
+                            <p class="mb-0">
+                                <i class="fas fa-heart me-2"></i>
+                                <strong>最后说一句：</strong>感谢你信任我们的小破课设！
+                                虽然我们可能比不上大厂的隐私保护，但我们的心是真诚的 ❤️
+                                如果有任何隐私方面的问题，欢迎<a href="contact.html">联系我们</a>！
+                            </p>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="index.html" class="btn btn-primary-red">
+                                <i class="fas fa-home me-2"></i>返回首页
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有 | 传承红色基因，赓续红色血脉</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

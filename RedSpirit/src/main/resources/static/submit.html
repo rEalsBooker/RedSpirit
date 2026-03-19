@@ -1,0 +1,973 @@
+﻿<!-- File: src/main/resources/static/submit.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="红色案例投稿 - 红色精神实践展示平台">
+    <title>我要投稿 - 红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Quill 富文本编辑器 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/quill/1.3.7/quill.snow.min.css" rel="stylesheet">
+
+    <style>
+        .submit-section {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            min-height: calc(100vh - 200px);
+        }
+
+        .submit-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            padding: 40px;
+        }
+
+        .submit-card .section-title {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-label .required {
+            color: var(--primary-color);
+        }
+
+        .form-label .optional {
+            color: #6c757d;
+            font-weight: normal;
+            font-size: 0.9em;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(222, 41, 16, 0.05);
+        }
+
+        .file-upload-area.uploaded {
+            border-style: solid;
+            background: #f8f9fa;
+            padding: 10px;
+        }
+
+        .file-upload-area.uploaded .upload-hint {
+            display: none;
+        }
+
+        .file-upload-area .upload-hint i {
+            font-size: 2rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-area .image-preview {
+            width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .file-upload-area.uploaded .image-preview {
+            display: block;
+        }
+
+        .my-submissions {
+            margin-top: 50px;
+        }
+
+        .submission-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .submission-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .submission-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .submission-status {
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .submission-item:hover {
+            box-shadow: var(--shadow-medium);
+            transition: all 0.3s ease;
+        }
+
+        .submission-info {
+            flex: 1;
+        }
+
+        .submission-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Quill 编辑器样式 */
+        #caseContentEditor {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        #caseContentEditor .ql-editor {
+            min-height: 300px;
+            font-family: "Noto Sans SC", Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        #caseContentEditor .ql-container {
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        #caseContentEditor .ql-toolbar {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .field-error {
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .is-invalid-custom {
+            border-color: #dc3545 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ 导航栏 ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="submit.html">我要投稿</a>
+                    </li>
+                    <li class="nav-item d-none" id="nav-admin">
+                        <a class="nav-link" href="javascript:void(0);" onclick="handleAdminClick()">后台管理</a>
+                    </li>
+                </ul>
+                <div id="auth-buttons" class="d-flex gap-2">
+                    <button type="button" class="btn btn-login btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i>登录
+                    </button>
+                    <button type="button" class="btn btn-register btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus me-1"></i>注册
+                    </button>
+                </div>
+                <div id="user-info" class="d-none align-items-center gap-2">
+                    <span class="text-light"><i class="fas fa-user-circle me-1"></i>你好，<strong
+                            id="display-username">用户</strong></span>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>退出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ 页面标题区域 ============ -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-pen-fancy me-2"></i>我要投稿</h1>
+            <p>分享您身边的红色故事，传递中国力量</p>
+        </div>
+    </section>
+
+    <!-- ============ 投稿表单区域 ============ -->
+    <section class="submit-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- 未登录提示 -->
+                    <div class="alert alert-warning d-none" id="loginAlert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        您尚未登录，请先 <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">登录</a> 或
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal">注册</a> 后再进行投稿。
+                    </div>
+
+                    <!-- 投稿表单 -->
+                    <div class="submit-card" id="submitCard">
+                        <div class="section-title">
+                            <h2>案例投稿</h2>
+                            <p>请填写以下信息，提交后等待管理员审核</p>
+                        </div>
+
+                        <form id="submitForm" novalidate>
+                            <div class="mb-4">
+                                <label for="caseTitle" class="form-label">案例标题 <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="caseTitle" placeholder="请输入案例标题（不超过100字）"
+                                    maxlength="100">
+                                <div class="field-error" id="caseTitleError">请输入案例标题</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="caseCategory" class="form-label">案例分类 <span
+                                        class="required">*</span></label>
+                                <select class="form-select" id="caseCategory">
+                                    <option value="">请选择分类</option>
+                                    <option value="医疗">医疗</option>
+                                    <option value="教育">教育</option>
+                                    <option value="企业">企业</option>
+                                </select>
+                                <div class="field-error" id="caseCategoryError">请选择案例分类</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="caseContent" class="form-label">详细内容 <span class="required">*</span></label>
+                                <div id="caseContentEditor" style="height: 350px; background: white;"></div>
+                                <textarea id="caseContent" name="caseContent" style="display: none;"></textarea>
+                                <div class="field-error" id="caseContentError">请填写案例详细内容</div>
+                                <small class="form-text text-muted">支持富文本编辑，可设置文字格式、插入图片和视频等</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">封面图片 <span class="optional">（可选）</span></label>
+                                <div class="file-upload-area" id="uploadArea"
+                                    onclick="document.getElementById('caseImage').click()">
+                                    <div class="upload-hint">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p class="mb-0">点击上传封面图片</p>
+                                    </div>
+                                    <img id="imagePreview" class="image-preview" alt="图片预览">
+                                </div>
+                                <input type="file" id="caseImage" accept="image/*" class="d-none"
+                                    onchange="previewImage(this)">
+                                <p id="imageFileName" class="text-muted mt-2"></p>
+                                <input type="hidden" id="imgPath">
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary-red btn-lg" id="submitBtn">
+                                    <i class="fas fa-paper-plane me-2"></i>提交投稿
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- 我的投稿记录 -->
+                    <div class="my-submissions" id="mySubmissions">
+                        <h4 class="mb-4"><i class="fas fa-history me-2"></i>我的投稿记录</h4>
+                        <div id="submissionList">
+                            <!-- 投稿记录将通过JS动态加载 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ 登录模态框 ============ -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="fas fa-user-circle me-2"></i>用户登录
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="请输入用户名"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码"
+                                    required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="loginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">记住我</label>
+                            <a href="javascript:void(0);" class="float-end text-decoration-none forgot-password"
+                                onclick="showForgotPasswordModal()">忘记密码？</a>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>立即登录
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">还没有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#registerModal"
+                        data-bs-dismiss="modal">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 注册模态框 ============ -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>用户注册
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" novalidate>
+                        <div class="mb-3">
+                            <label for="regUsername" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="regUsername" placeholder="请输入用户名（3-16位）"
+                                    required minlength="3" maxlength="16">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">邮箱</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="regEmail" placeholder="请输入邮箱地址" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regPassword" placeholder="请输入密码（至少6位）"
+                                    required minlength="6">
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">确认密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regConfirmPassword"
+                                    placeholder="请再次输入密码" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regRole" class="form-label">注册身份</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                                <select class="form-select" id="regRole" required>
+                                    <option value="user" selected>普通用户（可投稿）</option>
+                                    <option value="admin">管理员（可审核）</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                我已阅读并同意 <a href="terms.html" target="_blank">《用户协议》</a> 和 <a href="privacy.html"
+                                    target="_blank">《隐私政策》</a>
+                            </label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>立即注册
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">已有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#loginModal"
+                        data-bs-dismiss="modal">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 忘记密码模态框 ============ -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">
+                        <i class="fas fa-key me-2"></i>忘记密码
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="关闭"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-database fa-3x text-primary mb-3"
+                        style="color: var(--primary-color) !important;"></i>
+                    <h5 class="mb-3">密码找回提示</h5>
+                    <p class="text-muted mb-3">这只是一个课程设计项目 😊</p>
+                    <p class="text-muted mb-2">如果您忘记了密码，可以：</p>
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span><i class="fas fa-check me-2 text-success"></i>直接去数据库查看您的账号信息</span>
+                        <span><i class="fas fa-redo me-2 text-info"></i>或者重新注册一个新账号</span>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary-red" data-bs-dismiss="modal">我知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.2/axios.min.js"></script>
+    <!-- Quill 富文本编辑器 JS (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/quill/1.3.7/quill.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // 初始化Quill富文本编辑器
+        let quillEditor = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // 初始化富文本编辑器
+            initRichTextEditor();
+
+            // 检查登录状态并更新UI
+            checkLoginStatus();
+
+            checkUserLoginForSubmit();
+            loadMySubmissions();
+
+            document.getElementById('submitForm').addEventListener('submit', handleSubmit);
+
+            // 监听登录模态框关闭事件 - 登录成功后刷新页面
+            document.getElementById('loginModal').addEventListener('hidden.bs.modal', function () {
+                const user = getCurrentUser();
+                if (user) {
+                    // 登录成功，刷新页面
+                    location.reload();
+                }
+            });
+        });
+
+        // 初始化富文本编辑器
+        function initRichTextEditor() {
+            quillEditor = new Quill('#caseContentEditor', {
+                theme: 'snow',
+                placeholder: '请详细描述红色精神实践案例的具体内容...',
+                modules: {
+                    toolbar: {
+                        container: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                            [{ 'align': [] }],
+                            ['link', 'image', 'video'],
+                            ['clean']
+                        ],
+                        handlers: {
+                            'image': imageHandler,
+                            'video': videoHandler
+                        }
+                    }
+                }
+            });
+
+            // 监听内容变化，同步到隐藏的textarea
+            quillEditor.on('text-change', function () {
+                const content = quillEditor.root.innerHTML;
+                document.getElementById('caseContent').value = content;
+                // 清除内容错误提示
+                if (quillEditor.getText().trim().length > 0) {
+                    document.getElementById('caseContentError').classList.remove('show');
+                    document.getElementById('caseContentEditor').classList.remove('is-invalid-custom');
+                }
+            });
+        }
+
+        // 自定义图片上传处理
+        function imageHandler() {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
+            input.click();
+
+            input.onchange = async () => {
+                const file = input.files[0];
+                if (file) {
+                    try {
+                        showToast('正在上传图片...', 'success');
+                        const formData = new FormData();
+                        formData.append('file', file);
+
+                        const response = await axios.post('/api/cases/upload', formData);
+
+                        if (response.data && response.data.code === 200) {
+                            const url = response.data.data.url;
+                            const range = quillEditor.getSelection(true);
+                            quillEditor.insertEmbed(range.index, 'image', url);
+                            quillEditor.setSelection(range.index + 1);
+                            showToast('图片上传成功！', 'success');
+                        } else {
+                            showToast(response.data.message || '上传失败', 'error');
+                        }
+                    } catch (error) {
+                        console.error('图片上传失败:', error);
+                        showToast('图片上传失败', 'error');
+                    }
+                }
+            };
+        }
+
+        // 自定义视频上传处理
+        function videoHandler() {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'video/*');
+            input.click();
+
+            input.onchange = async () => {
+                const file = input.files[0];
+                if (file) {
+                    // 检查文件大小（最大1GB = 1024MB）
+                    const maxSize = 1024 * 1024 * 1024; // 1GB in bytes
+                    if (file.size > maxSize) {
+                        showToast('视频文件过大！最大支持 1GB', 'error');
+                        return;
+                    }
+
+                    try {
+                        const sizeMB = (file.size / 1024 / 1024).toFixed(1);
+                        showToast(`正在上传视频 (${sizeMB}MB)，请耐心等待...`, 'success');
+                        const formData = new FormData();
+                        formData.append('file', file);
+
+                        const response = await axios.post('/api/cases/upload', formData, {
+                            timeout: 600000, // 10分钟超时
+                            maxContentLength: Infinity,
+                            maxBodyLength: Infinity
+                        });
+
+                        if (response.data && response.data.code === 200) {
+                            const url = response.data.data.url;
+                            const range = quillEditor.getSelection(true);
+                            quillEditor.insertEmbed(range.index, 'video', url);
+                            quillEditor.setSelection(range.index + 1);
+                            showToast('视频上传成功！', 'success');
+                        } else {
+                            showToast(response.data.message || '上传失败', 'error');
+                        }
+                    } catch (error) {
+                        console.error('视频上传失败:', error);
+                        if (error.response && error.response.status === 413) {
+                            showToast('视频文件过大，请压缩后重试', 'error');
+                        } else if (error.code === 'ECONNABORTED') {
+                            showToast('上传超时，请检查网络后重试', 'error');
+                        } else {
+                            showToast('视频上传失败，请稍后重试', 'error');
+                        }
+                    }
+                }
+            };
+        }
+
+        // 检查用户登录状态
+        function checkUserLoginForSubmit() {
+            const user = getCurrentUser();
+            if (!user) {
+                // 未登录用户显示登录提示，但不重定向
+                document.getElementById('loginAlert').classList.remove('d-none');
+                document.getElementById('submitCard').style.opacity = '0.5';
+                document.getElementById('submitCard').style.pointerEvents = 'none';
+                // 显示投稿记录区域但提示登录
+                document.getElementById('mySubmissions').classList.remove('d-none');
+                loadMySubmissions(); // 会因为未登录而显示登录提示
+                return;
+            }
+            // 已登录，更新UI
+            document.getElementById('loginAlert').classList.add('d-none');
+            document.getElementById('submitCard').style.opacity = '1';
+            document.getElementById('submitCard').style.pointerEvents = 'auto';
+            updateNavbarUI(user);
+            loadMySubmissions();
+        }
+
+        // 预览图片
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('imageFileName').textContent = '已选择: ' + file.name;
+
+                // 本地快速预览
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const imgEl = document.getElementById('imagePreview');
+                    const uploadArea = document.getElementById('uploadArea');
+                    if (imgEl && uploadArea) {
+                        imgEl.src = e.target.result;
+                        uploadArea.classList.add('uploaded');
+                    }
+
+                    // 上传图片
+                    uploadFile(file);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 上传封面文件
+        async function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                showToast('正在上传封面...', 'success');
+
+                const response = await axios.post('/api/cases/upload', formData);
+
+                if (response.data && response.data.code === 200) {
+                    const url = response.data.data.url;
+                    document.getElementById('imgPath').value = url;
+                    showToast('封面上传成功！', 'success');
+                } else {
+                    const msg = response.data && response.data.message ? response.data.message : '上传失败';
+                    showToast(msg, 'error');
+                }
+            } catch (error) {
+                console.error('上传失败:', error);
+                const msg = error.response?.data?.message || '文件上传失败';
+                showToast(msg, 'error');
+            }
+        }
+
+        // 验证表单 - 主动校验所有必填字段
+        function validateForm() {
+            let isValid = true;
+
+            // 验证标题
+            const title = document.getElementById('caseTitle').value.trim();
+            if (!title) {
+                document.getElementById('caseTitleError').classList.add('show');
+                document.getElementById('caseTitle').classList.add('is-invalid');
+                if (isValid) {
+                    document.getElementById('caseTitle').focus();
+                    document.getElementById('caseTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                isValid = false;
+            } else {
+                document.getElementById('caseTitleError').classList.remove('show');
+                document.getElementById('caseTitle').classList.remove('is-invalid');
+            }
+
+            // 验证分类
+            const category = document.getElementById('caseCategory').value;
+            if (!category) {
+                document.getElementById('caseCategoryError').classList.add('show');
+                document.getElementById('caseCategory').classList.add('is-invalid');
+                if (isValid) {
+                    document.getElementById('caseCategory').focus();
+                    document.getElementById('caseCategory').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                isValid = false;
+            } else {
+                document.getElementById('caseCategoryError').classList.remove('show');
+                document.getElementById('caseCategory').classList.remove('is-invalid');
+            }
+
+            // 验证内容
+            let content = '';
+            if (quillEditor) {
+                content = quillEditor.getText().trim();
+            }
+            if (!content || content.length === 0) {
+                document.getElementById('caseContentError').classList.add('show');
+                document.getElementById('caseContentEditor').classList.add('is-invalid-custom');
+                if (isValid) {
+                    document.getElementById('caseContentEditor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                isValid = false;
+            } else {
+                document.getElementById('caseContentError').classList.remove('show');
+                document.getElementById('caseContentEditor').classList.remove('is-invalid-custom');
+            }
+
+            return isValid;
+        }
+
+        // 清除字段验证状态
+        document.getElementById('caseTitle').addEventListener('input', function () {
+            if (this.value.trim()) {
+                document.getElementById('caseTitleError').classList.remove('show');
+                this.classList.remove('is-invalid');
+            }
+        });
+
+        document.getElementById('caseCategory').addEventListener('change', function () {
+            if (this.value) {
+                document.getElementById('caseCategoryError').classList.remove('show');
+                this.classList.remove('is-invalid');
+            }
+        });
+
+        // 提交表单
+        async function handleSubmit(e) {
+            e.preventDefault();
+
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('请先登录', 'error');
+                return;
+            }
+
+            // 验证表单
+            if (!validateForm()) {
+                showToast('请填写所有必填字段', 'error');
+                return;
+            }
+
+            const title = document.getElementById('caseTitle').value.trim();
+            const category = document.getElementById('caseCategory').value;
+
+            // 从富文本编辑器获取内容（HTML格式）
+            let content = '';
+            if (quillEditor) {
+                content = quillEditor.root.innerHTML;
+            } else {
+                content = document.getElementById('caseContent').value.trim();
+            }
+
+            const imgPath = document.getElementById('imgPath').value;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>提交中...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await axios.post('/api/cases/submit', {
+                    title: title,
+                    category: category,
+                    content: content,
+                    imgPath: imgPath || null,
+                    videoPath: null
+                });
+
+                if (response.data.code === 200) {
+                    showToast('投稿成功！请等待管理员审核', 'success');
+                    document.getElementById('submitForm').reset();
+                    // 清空富文本编辑器
+                    if (quillEditor) {
+                        quillEditor.setContents([]);
+                    }
+                    // 重置图片相关状态
+                    document.getElementById('imagePreview').style.display = 'none';
+                    document.getElementById('imagePreview').src = '';
+                    document.getElementById('imageFileName').textContent = '';
+                    const imageArea = document.querySelector('.file-upload-area');
+                    if (imageArea) imageArea.classList.remove('uploaded');
+                    document.getElementById('imgPath').value = '';
+                    loadMySubmissions();
+                } else {
+                    showToast(response.data.message || '投稿失败', 'error');
+                }
+            } catch (error) {
+                console.error('投稿失败:', error);
+                showToast('投稿失败，请稍后重试', 'error');
+            } finally {
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>提交投稿';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // 日期时间格式化（到秒）
+        function formatDateTime(dateInput) {
+            if (!dateInput) return '未知时间';
+            const date = new Date(dateInput);
+            if (isNaN(date.getTime())) return '未知时间';
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            const hh = String(date.getHours()).padStart(2, '0');
+            const mm = String(date.getMinutes()).padStart(2, '0');
+            const ss = String(date.getSeconds()).padStart(2, '0');
+            return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+        }
+
+        // 加载我的投稿记录
+        async function loadMySubmissions() {
+            const user = getCurrentUser();
+            const container = document.getElementById('submissionList');
+
+            if (!user) {
+                // 未登录时显示登录提示
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-sign-in-alt fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">请先 <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">登录</a> 后再查看投稿记录</p>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await axios.get('/api/cases/my-submissions');
+
+                if (response.data.code === 200 && response.data.data && response.data.data.length > 0) {
+                    const submissions = response.data.data;
+                    container.innerHTML = submissions.map(item => {
+                        const status = formatStatus(item.status);
+                        const statusIcon = item.status === 0 ? 'fa-clock' :
+                            item.status === 1 ? 'fa-check-circle' : 'fa-times-circle';
+                        return `
+                            <div class="submission-item">
+                                <div class="submission-info">
+                                    <div class="submission-title">
+                                        <i class="fas fa-file-alt me-2 text-primary"></i>
+                                        ${escapeHtml(item.title)}
+                                    </div>
+                                    <div class="submission-date mt-2">
+                                        <i class="fas fa-folder me-1"></i><strong>分类：</strong>${item.category} · 
+                                        <i class="far fa-calendar-alt me-1"></i><strong>投稿时间：</strong>${formatDateTime(item.createTime)}
+                                    </div>
+                                </div>
+                                <div class="submission-actions">
+                                    <span class="badge ${status.class} submission-status">
+                                        <i class="fas ${statusIcon} me-1"></i>${status.text}
+                                    </span>
+                                    ${item.status === 1 ?
+                                `<a href="case-detail.html?id=${item.cid}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye me-1"></i>查看
+                                        </a>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">暂无投稿记录</p>
+                            <p class="text-muted small">开始您的第一次投稿吧！</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('加载投稿记录失败:', error);
+                container.innerHTML = '<p class="text-danger text-center">加载失败</p>';
+            }
+        }
+
+        // 显示忘记密码模态框
+        function showForgotPasswordModal() {
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) {
+                loginModal.hide();
+            }
+            const forgotModal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+            forgotModal.show();
+        }
+    </script>
+</body>
+
+</html>

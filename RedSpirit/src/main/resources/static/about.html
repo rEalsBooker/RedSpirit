@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于我们 - 红色精神实践展示平台">
+    <title>关于我们 - 红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .content-section {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+            min-height: calc(100vh - 300px);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            padding: 40px;
+        }
+
+        .content-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .content-card h3 {
+            color: var(--primary-dark);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 12px;
+        }
+
+        .content-card h4 {
+            color: var(--primary-dark);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content-card p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .module-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .module-card h5 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .module-card .badge {
+            font-size: 0.75rem;
+        }
+
+        .module-card ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .module-card li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="submit.html">我要投稿</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-info-circle me-2"></i>关于我们</h1>
+            <p>了解红色精神实践展示平台</p>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="content-card">
+                        <h2><i class="fas fa-star me-2"></i>平台简介</h2>
+                        <p>
+                            红色精神实践展示平台是一个面向高校学生的红色文化交流平台，旨在收集、展示和传播各行各业践行红色精神的生动实践案例。
+                            本平台作为Java企业级开发课程的课程设计项目，采用Spring Boot + MyBatis技术栈开发。
+                        </p>
+                        <p>
+                            我们致力于为用户提供一个简洁、高效的案例投稿和展示平台，让更多人了解和学习红色精神在医疗、教育、企业等领域的实践应用。
+                        </p>
+
+                        <h4><i class="fas fa-bullseye me-2"></i>平台特色</h4>
+                        <ul>
+                            <li><strong>案例投稿</strong> - 用户可以投稿自己身边的红色精神实践案例</li>
+                            <li><strong>分类浏览</strong> - 支持按医疗、教育、企业等分类浏览案例</li>
+                            <li><strong>内容审核</strong> - 管理员审核机制确保内容质量</li>
+                            <li><strong>响应式设计</strong> - 支持手机、平板、电脑等多种设备访问</li>
+                        </ul>
+
+                        <h2 class="mt-5"><i class="fas fa-users me-2"></i>系统功能模块与分工说明</h2>
+
+                        <!-- 模块1 -->
+                        <div class="module-card">
+                            <h5>3.1 系统基础架构与首页交互模块</h5>
+                            <p class="mb-2"><span class="badge bg-danger">负责人：涂建飞（组长）</span></p>
+                            <p class="text-muted small mb-2"><strong>模块定位：</strong>平台入口与系统基石，负责整体运行环境搭建与公共视觉呈现。</p>
+                            <p class="mb-1"><strong>主要职责：</strong></p>
+                            <ul>
+                                <li>搭建 Spring Boot 工程脚手架</li>
+                                <li>集成 MyBatis 框架，完成基础配置</li>
+                                <li>配置数据库连接池与全局字符集</li>
+                                <li>设计并实现统一的 Header / Footer 公共组件</li>
+                                <li>负责首页轮播图、导航入口、登录注册入口的交互设计</li>
+                            </ul>
+                        </div>
+
+                        <!-- 模块2 -->
+                        <div class="module-card">
+                            <h5>3.2 红色实践案例展示模块</h5>
+                            <p class="mb-2"><span class="badge bg-success">负责人：熊晨浩</span></p>
+                            <p class="text-muted small mb-2"><strong>模块定位：</strong>面向所有用户，负责红色实践案例的读取、展示与传播。</p>
+                            <p class="mb-1"><strong>主要职责：</strong></p>
+                            <ul>
+                                <li>案例分类浏览（医疗 / 教育 / 企业等）</li>
+                                <li>案例卡片式列表展示</li>
+                                <li>案例详情页多媒体渲染（图文 + 视频）</li>
+                                <li>支持关键词模糊搜索</li>
+                            </ul>
+                        </div>
+
+                        <!-- 模块3 -->
+                        <div class="module-card">
+                            <h5>3.3 红色案例征集与用户交互模块</h5>
+                            <p class="mb-2"><span class="badge bg-info">负责人：张宇鹏</span></p>
+                            <p class="text-muted small mb-2"><strong>模块定位：</strong>面向注册用户，实现案例内容采集与投稿管理。</p>
+                            <p class="mb-1"><strong>主要职责：</strong></p>
+                            <ul>
+                                <li>在线案例投稿功能</li>
+                                <li>富文本内容编辑</li>
+                                <li>封面图片与视频文件上传</li>
+                                <li>投稿状态管理（待审核 / 通过 / 驳回）</li>
+                            </ul>
+                        </div>
+
+                        <!-- 模块4 -->
+                        <div class="module-card">
+                            <h5>3.4 后台审核与用户管理模块</h5>
+                            <p class="mb-2"><span class="badge bg-warning text-dark">负责人：彭烨杰</span></p>
+                            <p class="text-muted small mb-2"><strong>模块定位：</strong>面向系统管理员，保障平台内容安全与用户规范。</p>
+                            <p class="mb-1"><strong>主要职责：</strong></p>
+                            <ul>
+                                <li>案例审核流程管理</li>
+                                <li>审核通过 / 驳回控制前台展示</li>
+                                <li>用户信息管理</li>
+                                <li>用户冻结与删除操作</li>
+                            </ul>
+                        </div>
+
+                        <p class="text-muted small mt-4">
+                            <i class="fas fa-info-circle me-1"></i>
+                            说明：本项目为课程设计项目，所有模块在保证分工明确的前提下，由项目组成员协作完成。
+                        </p>
+
+                        <h4><i class="fas fa-code me-2"></i>技术栈</h4>
+                        <p>
+                            <span class="badge bg-primary me-2">Spring Boot</span>
+                            <span class="badge bg-success me-2">MyBatis</span>
+                            <span class="badge bg-info me-2">Bootstrap 5</span>
+                            <span class="badge bg-warning text-dark me-2">MySQL</span>
+                            <span class="badge bg-secondary me-2">Axios</span>
+                        </p>
+
+                        <div class="text-center mt-4">
+                            <a href="index.html" class="btn btn-primary-red">
+                                <i class="fas fa-home me-2"></i>返回首页
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <!-- 当前页面不显示自己的链接 -->
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有 | 传承红色基因，赓续红色血脉</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

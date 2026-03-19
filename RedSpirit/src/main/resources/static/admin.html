@@ -1,0 +1,923 @@
+﻿<!-- File: src/main/resources/static/admin.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="后台管理 - 红色精神实践展示平台">
+    <title>后台管理 - 红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .admin-section {
+            padding: 40px 0;
+            background-color: var(--bg-light);
+            min-height: calc(100vh - 200px);
+        }
+
+        .admin-sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            padding: 20px;
+            position: sticky;
+            top: 80px;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-menu li {
+            margin-bottom: 8px;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .admin-menu a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .admin-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card.pending {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+        }
+
+        .stat-card.users {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+        }
+
+        .stat-card .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table th {
+            background-color: var(--bg-light);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .action-btns .btn {
+            padding: 4px 10px;
+            font-size: 0.85rem;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .no-access {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .no-access i {
+            font-size: 4rem;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        /* 案例预览模态框样式 */
+        .preview-cover {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .preview-video {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .preview-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .preview-content img {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        .preview-content video {
+            width: 80%;
+            max-width: 800px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        .preview-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .preview-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ 导航栏 ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="submit.html">我要投稿</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin.html">后台管理</a>
+                    </li>
+                </ul>
+                <div id="user-info" class="d-flex align-items-center gap-2">
+                    <span class="text-light"><i class="fas fa-user-circle me-1"></i>你好，<strong
+                            id="display-username">管理员</strong></span>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>退出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ 无权限提示 ============ -->
+    <div class="no-access d-none" id="noAccessAlert">
+        <i class="fas fa-ban"></i>
+        <h2>无权限访问</h2>
+        <p class="text-muted">您没有管理员权限，无法访问此页面</p>
+        <a href="index.html" class="btn btn-primary-red mt-3">返回首页</a>
+    </div>
+
+    <!-- ============ 管理后台主体 ============ -->
+    <section class="admin-section" id="adminMain">
+        <div class="container">
+            <div class="row">
+                <!-- 侧边栏 -->
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <div class="admin-sidebar">
+                        <h5 class="mb-3"><i class="fas fa-cog me-2"></i>管理菜单</h5>
+                        <ul class="admin-menu">
+                            <li>
+                                <a href="#" class="active" data-tab="dashboard">
+                                    <i class="fas fa-tachometer-alt"></i> 仪表盘
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-tab="pending">
+                                    <i class="fas fa-clock"></i> 待审核案例
+                                    <span class="badge bg-warning text-dark ms-auto" id="pendingCount">0</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-tab="cases">
+                                    <i class="fas fa-book"></i> 案例管理
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" data-tab="users">
+                                    <i class="fas fa-users"></i> 用户管理
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 主内容区 -->
+                <div class="col-lg-9 col-md-8">
+                    <div class="admin-content">
+                        <!-- 仪表盘 -->
+                        <div class="tab-pane active" id="tab-dashboard">
+                            <div class="admin-header">
+                                <h3><i class="fas fa-tachometer-alt me-2"></i>仪表盘</h3>
+                            </div>
+                            <div class="stats-cards">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="totalCases">0</div>
+                                    <div class="stat-label">已发布案例</div>
+                                </div>
+                                <div class="stat-card pending">
+                                    <div class="stat-number" id="pendingCases">0</div>
+                                    <div class="stat-label">待审核案例</div>
+                                </div>
+                                <div class="stat-card users">
+                                    <div class="stat-number" id="totalUsers">0</div>
+                                    <div class="stat-label">注册用户</div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                欢迎使用红色精神实践展示平台后台管理系统。在这里您可以审核用户投稿、管理案例内容、管理用户账号。
+                            </div>
+                        </div>
+
+                        <!-- 待审核案例 -->
+                        <div class="tab-pane" id="tab-pending">
+                            <div class="admin-header">
+                                <h3><i class="fas fa-clock me-2"></i>待审核案例</h3>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="loadPendingCases()">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>标题</th>
+                                            <th>分类</th>
+                                            <th>投稿人</th>
+                                            <th>投稿时间</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pendingTableBody">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted">加载中...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 案例管理 -->
+                        <div class="tab-pane" id="tab-cases">
+                            <div class="admin-header">
+                                <h3><i class="fas fa-book me-2"></i>案例管理</h3>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="loadAllCases()">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>标题</th>
+                                            <th>分类</th>
+                                            <th>状态</th>
+                                            <th>投稿人</th>
+                                            <th>时间</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="casesTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted">加载中...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 用户管理 -->
+                        <div class="tab-pane" id="tab-users">
+                            <div class="admin-header">
+                                <h3><i class="fas fa-users me-2"></i>用户管理</h3>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="loadAllUsers()">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                            <div class="table-container">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>用户名</th>
+                                            <th>邮箱</th>
+                                            <th>角色</th>
+                                            <th>状态</th>
+                                            <th>注册时间</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-muted">加载中...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 案例预览模态框 ============ -->
+    <div class="modal fade" id="casePreviewModal" tabindex="-1" aria-labelledby="casePreviewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="casePreviewModalLabel">
+                        <i class="fas fa-eye me-2"></i>案例详情预览
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 id="previewTitle" class="mb-3">加载中...</h4>
+                    <div class="preview-meta">
+                        <span><i class="fas fa-folder"></i> <span id="previewCategory">--</span></span>
+                        <span><i class="fas fa-user"></i> <span id="previewAuthor">--</span></span>
+                        <span><i class="fas fa-calendar"></i> <span id="previewDate">--</span></span>
+                    </div>
+                    <div id="previewCoverContainer" class="d-none">
+                        <h6><i class="fas fa-image me-2"></i>封面图片</h6>
+                        <img id="previewCover" class="preview-cover" src="" alt="封面">
+                    </div>
+                    <div id="previewVideoContainer" class="d-none">
+                        <h6><i class="fas fa-video me-2"></i>视频</h6>
+                        <video id="previewVideo" class="preview-video" controls>
+                            <source src="" type="video/mp4">
+                        </video>
+                    </div>
+                    <h6><i class="fas fa-file-alt me-2"></i>正文内容</h6>
+                    <div id="previewContent" class="preview-content">
+                        加载中...
+                    </div>
+                </div>
+                <div class="modal-footer" id="previewFooter">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-success" id="previewApproveBtn"
+                        onclick="reviewCaseFromPreview(1)">
+                        <i class="fas fa-check me-1"></i>通过
+                    </button>
+                    <button type="button" class="btn btn-danger" id="previewRejectBtn"
+                        onclick="reviewCaseFromPreview(2)">
+                        <i class="fas fa-times me-1"></i>驳回
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.2/axios.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        axios.defaults.withCredentials = true;
+        let currentPreviewCaseId = null;
+        let currentUser = null;
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAdminAuth();
+            initMenuTabs();
+            await loadDashboardData();
+            await loadPendingCases();
+            await loadAllCases();
+            await loadAllUsers();
+        });
+
+        // 初始化菜单标签切换
+        function initMenuTabs() {
+            const menuLinks = document.querySelectorAll('.admin-menu a[data-tab]');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+
+                    menuLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // 切换标签页
+        function switchTab(tabName) {
+            const allTabs = document.querySelectorAll('.tab-pane');
+            allTabs.forEach(tab => tab.classList.remove('active'));
+
+            const targetTab = document.getElementById(`tab-${tabName}`);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+        }
+
+        // 检查管理员权限
+        async function checkAdminAuth() {
+            try {
+                const response = await axios.get('/api/auth/current');
+                if (response.data.code === 200) {
+                    const userData = response.data.data;
+                    currentUser = userData;
+                    if (userData.role !== 'admin') {
+                        document.getElementById('adminMain').classList.add('d-none');
+                        document.getElementById('noAccessAlert').classList.remove('d-none');
+                        return;
+                    }
+                    document.getElementById('adminMain').classList.remove('d-none');
+                    document.getElementById('noAccessAlert').classList.add('d-none');
+                    document.getElementById('display-username').textContent = userData.username;
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('检查登录状态失败:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        // 加载统计数据
+        async function loadDashboardData() {
+            try {
+                const pendingRes = await axios.get('/api/admin/cases/pending');
+                const allCasesRes = await axios.get('/api/admin/cases/all');
+                const usersRes = await axios.get('/api/admin/users');
+
+                const pendingCount = pendingRes.data.code === 200 ? pendingRes.data.data.length : 0;
+                const allCases = allCasesRes.data.code === 200 ? allCasesRes.data.data : [];
+                const totalUsers = usersRes.data.code === 200 ? usersRes.data.data.length : 0;
+
+                const publishedCases = allCases.filter(c => c.status === 1).length;
+
+                document.getElementById('pendingCount').textContent = pendingCount;
+                document.getElementById('pendingCases').textContent = pendingCount;
+                document.getElementById('totalCases').textContent = publishedCases;
+                document.getElementById('totalUsers').textContent = totalUsers;
+            } catch (error) {
+                console.error('加载统计失败:', error);
+            }
+        }
+
+        // 加载待审核案例
+        async function loadPendingCases() {
+            try {
+                const response = await axios.get('/api/admin/cases/pending');
+                if (response.data.code !== 200) {
+                    throw new Error(response.data.message || '加载失败');
+                }
+                const cases = response.data.data || [];
+                // 按ID升序排序，保证列表顺序稳定
+                cases.sort((a, b) => (a.cid || 0) - (b.cid || 0));
+                const container = document.getElementById('pendingTableBody');
+                if (!container) return;
+
+                if (cases.length === 0) {
+                    container.innerHTML = '<tr><td colspan="6" class="text-center text-muted">暂无待审核案例</td></tr>';
+                    return;
+                }
+                container.innerHTML = cases.map(c => `
+                    <tr>
+                        <td>${c.cid || '-'}</td>
+                        <td>${escapeHtml(c.title || '无标题')}</td>
+                        <td>${escapeHtml(c.category || '-')}</td>
+                        <td>${escapeHtml(c.authorName || '未知')}</td>
+                        <td>${formatDate(c.createTime)}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-info btn-sm" onclick="previewCase(${c.cid})">
+                                    <i class="fas fa-eye"></i> 查看
+                                </button>
+                                <button class="btn btn-success btn-sm" onclick="reviewCase(${c.cid}, 1)">通过</button>
+                                <button class="btn btn-danger btn-sm" onclick="reviewCase(${c.cid}, 2)">驳回</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('加载待审核案例失败:', error);
+                const container = document.getElementById('pendingTableBody');
+                if (container) {
+                    container.innerHTML = '<tr><td colspan="6" class="text-center text-danger">加载失败，请刷新重试</td></tr>';
+                }
+            }
+        }
+
+        // 预览案例详情
+        async function previewCase(cid) {
+            currentPreviewCaseId = cid;
+            try {
+                const response = await axios.get(`/api/cases/${cid}`);
+                if (response.data.code !== 200) {
+                    showToast('获取案例详情失败', 'error');
+                    return;
+                }
+                const c = response.data.data;
+
+                document.getElementById('previewTitle').textContent = c.title || '无标题';
+                document.getElementById('previewCategory').textContent = c.category || '-';
+                document.getElementById('previewAuthor').textContent = c.authorName || '未知';
+                document.getElementById('previewDate').textContent = formatDate(c.createTime);
+
+                // 封面图片
+                const coverContainer = document.getElementById('previewCoverContainer');
+                const coverImg = document.getElementById('previewCover');
+                if (c.imgPath) {
+                    coverImg.src = c.imgPath;
+                    coverContainer.classList.remove('d-none');
+                } else {
+                    coverContainer.classList.add('d-none');
+                }
+
+                // 视频
+                const videoContainer = document.getElementById('previewVideoContainer');
+                const video = document.getElementById('previewVideo');
+                if (c.videoPath) {
+                    video.querySelector('source').src = c.videoPath;
+                    video.load();
+                    videoContainer.classList.remove('d-none');
+                } else {
+                    videoContainer.classList.add('d-none');
+                }
+
+                // 正文内容
+                const contentEl = document.getElementById('previewContent');
+                if (c.content) {
+                    // 检查是否为HTML内容
+                    if (c.content.includes('<') && c.content.includes('>')) {
+                        contentEl.innerHTML = c.content;
+                    } else {
+                        // 纯文本，转换换行
+                        contentEl.innerHTML = c.content.split('\n').map(p => `<p>${escapeHtml(p)}</p>`).join('');
+                    }
+                } else {
+                    contentEl.innerHTML = '<p class="text-muted">无内容</p>';
+                }
+
+                // 根据案例状态显示/隐藏审核按钮
+                const approveBtn = document.getElementById('previewApproveBtn');
+                const rejectBtn = document.getElementById('previewRejectBtn');
+                if (c.status === 0) {
+                    approveBtn.classList.remove('d-none');
+                    rejectBtn.classList.remove('d-none');
+                } else {
+                    approveBtn.classList.add('d-none');
+                    rejectBtn.classList.add('d-none');
+                }
+
+                // 显示模态框
+                const modal = new bootstrap.Modal(document.getElementById('casePreviewModal'));
+                modal.show();
+            } catch (error) {
+                console.error('获取案例详情失败:', error);
+                showToast('获取案例详情失败', 'error');
+            }
+        }
+
+        // 从预览中审核案例
+        async function reviewCaseFromPreview(status) {
+            if (!currentPreviewCaseId) return;
+            await reviewCase(currentPreviewCaseId, status);
+            // 关闭模态框
+            const modal = bootstrap.Modal.getInstance(document.getElementById('casePreviewModal'));
+            if (modal) modal.hide();
+        }
+
+        // 加载所有案例
+        async function loadAllCases() {
+            try {
+                const response = await axios.get('/api/admin/cases/all');
+                if (response.data.code !== 200) {
+                    throw new Error(response.data.message || '加载失败');
+                }
+                const cases = response.data.data || [];
+                // 按ID升序排序
+                cases.sort((a, b) => (a.cid || 0) - (b.cid || 0));
+                const container = document.getElementById('casesTableBody');
+                if (!container) return;
+
+                if (cases.length === 0) {
+                    container.innerHTML = '<tr><td colspan="7" class="text-center text-muted">暂无案例</td></tr>';
+                    return;
+                }
+                container.innerHTML = cases.map(c => `
+                    <tr>
+                        <td>${c.cid || '-'}</td>
+                        <td>${escapeHtml(c.title || '无标题')}</td>
+                        <td>${escapeHtml(c.category || '-')}</td>
+                        <td>${getStatusBadge(c.status)}</td>
+                        <td>${escapeHtml(c.authorName || '未知')}</td>
+                        <td>${formatDate(c.createTime)}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-info btn-sm" onclick="previewCase(${c.cid})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-primary btn-sm" onclick="editCase(${c.cid})">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCase(${c.cid})">删除</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('加载案例列表失败:', error);
+                const container = document.getElementById('casesTableBody');
+                if (container) {
+                    container.innerHTML = '<tr><td colspan="7" class="text-center text-danger">加载失败，请刷新重试</td></tr>';
+                }
+            }
+        }
+
+        // 加载用户列表
+        async function loadAllUsers() {
+            try {
+                const response = await axios.get('/api/admin/users');
+                if (response.data.code !== 200) {
+                    throw new Error(response.data.message || '加载失败');
+                }
+                const users = response.data.data || [];
+                // 按ID升序排序
+                users.sort((a, b) => (a.uid || 0) - (b.uid || 0));
+                const container = document.getElementById('usersTableBody');
+                if (!container) return;
+
+                if (users.length === 0) {
+                    container.innerHTML = '<tr><td colspan="7" class="text-center text-muted">暂无用户</td></tr>';
+                    return;
+                }
+                container.innerHTML = users.map(u => {
+                    // 判断是否为管理员，管理员不能被操作
+                    const isAdmin = u.role === 'admin';
+                    const actionBtns = isAdmin ?
+                        '<span class="text-muted small">管理员受保护</span>' :
+                        `<div class="action-btns">
+                            <button class="btn btn-warning btn-sm" onclick="toggleUserStatus(${u.uid}, ${u.status === 1 ? 0 : 1})">
+                                ${u.status === 1 ? '冻结' : '解冻'}
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteUser(${u.uid})">删除</button>
+                        </div>`;
+
+                    return `
+                        <tr>
+                            <td>${u.uid || '-'}</td>
+                            <td>${escapeHtml(u.username || '')}</td>
+                            <td>${escapeHtml(u.email || '-')}</td>
+                            <td><span class="badge ${isAdmin ? 'bg-danger' : 'bg-info'}">${isAdmin ? '管理员' : '普通用户'}</span></td>
+                            <td>${u.status === 1 ? '<span class="badge bg-success">正常</span>' : '<span class="badge bg-secondary">冻结</span>'}</td>
+                            <td>${formatDate(u.createTime)}</td>
+                            <td>${actionBtns}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('加载用户列表失败:', error);
+                const container = document.getElementById('usersTableBody');
+                if (container) {
+                    container.innerHTML = '<tr><td colspan="7" class="text-center text-danger">加载失败，请刷新重试</td></tr>';
+                }
+            }
+        }
+
+        // 审核案例
+        async function reviewCase(cid, status) {
+            if (!confirm(`确定要${status === 1 ? '通过' : '驳回'}该案例吗？`)) return;
+            try {
+                const response = await axios.post(`/api/admin/cases/${cid}/review`, { status });
+                if (response.data.code === 200) {
+                    showToast(response.data.message, 'success');
+                    loadPendingCases();
+                    loadAllCases();
+                    loadDashboardData();
+                }
+            } catch (error) {
+                showToast('操作失败', 'error');
+            }
+        }
+
+        // 删除案例
+        async function deleteCase(cid) {
+            if (!confirm('确定删除该案例吗？不可恢复！')) return;
+            try {
+                const response = await axios.delete(`/api/admin/cases/${cid}`);
+                if (response.data.code === 200) {
+                    showToast('删除成功', 'success');
+                    loadAllCases();
+                    loadDashboardData();
+                }
+            } catch (error) {
+                showToast('删除失败', 'error');
+            }
+        }
+
+        // 编辑案例
+        async function editCase(cid) {
+            try {
+                const res = await axios.get(`/api/cases/${cid}`);
+                if (res.data.code !== 200) {
+                    showToast('获取案例失败', 'error');
+                    return;
+                }
+                const c = res.data.data;
+                const title = prompt('修改标题：', c.title);
+                if (title === null) return;
+                const category = prompt('修改分类（医疗/教育/企业）：', c.category);
+                if (category === null) return;
+                const content = prompt('修改内容（可长文本）：', c.content);
+                if (content === null) return;
+
+                const updated = { title, category, content, imgPath: c.imgPath, videoPath: c.videoPath };
+                const response = await axios.put(`/api/admin/cases/${cid}`, updated);
+                if (response.data.code === 200) {
+                    showToast('修改成功', 'success');
+                    loadAllCases();
+                } else {
+                    showToast(response.data.message, 'error');
+                }
+            } catch (error) {
+                showToast('修改失败', 'error');
+            }
+        }
+
+        // 用户状态切换
+        async function toggleUserStatus(uid, status) {
+            const action = status === 0 ? '冻结' : '解冻';
+            if (!confirm(`确定${action}该用户？`)) return;
+            try {
+                const response = await axios.post(`/api/admin/users/${uid}/status`, { status });
+                if (response.data.code === 200) {
+                    showToast(response.data.message, 'success');
+                    loadAllUsers();
+                }
+            } catch (error) {
+                showToast('操作失败', 'error');
+            }
+        }
+
+        // 删除用户
+        async function deleteUser(uid) {
+            if (!confirm('确定删除该用户？不可恢复！')) return;
+            try {
+                const response = await axios.delete(`/api/admin/users/${uid}`);
+                if (response.data.code === 200) {
+                    showToast('删除成功', 'success');
+                    loadAllUsers();
+                    loadDashboardData();
+                }
+            } catch (error) {
+                showToast('删除失败', 'error');
+            }
+        }
+
+        // 工具函数
+        function getStatusBadge(status) {
+            if (status === 1) return '<span class="badge bg-success">已通过</span>';
+            if (status === 2) return '<span class="badge bg-danger">已驳回</span>';
+            return '<span class="badge bg-warning">待审核</span>';
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.toString()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+
+</html>

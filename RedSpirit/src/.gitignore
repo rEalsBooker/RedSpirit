@@ -1,0 +1,10 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+.mvn/
+.idea/
+*.iml
+*.log
+.DS_Store
+# 你的本地存储路径（防止把测试上传的图片传上去）
+uploads/

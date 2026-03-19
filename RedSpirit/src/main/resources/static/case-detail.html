@@ -1,0 +1,530 @@
+﻿<!-- File: src/main/resources/static/case-detail.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="红色案例详情 - 红色精神实践展示平台">
+    <title>案例详情 - 红色精神实践展示平台</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+
+    <!-- Bootstrap 5 CSS (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (国内CDN) -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .detail-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 60px 0 40px;
+        }
+
+        .detail-header .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .detail-header .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .detail-header .breadcrumb a:hover {
+            color: white;
+        }
+
+        .detail-header .breadcrumb-item.active {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .detail-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .detail-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-content {
+            padding: 50px 0;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .detail-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .detail-body {
+            padding: 30px;
+        }
+
+        .detail-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #333;
+        }
+
+        .detail-text p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+        }
+
+        /* 富文本中的图片样式 - 80%宽度居中 */
+        .detail-text img {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        /* 富文本中的视频样式 - 80%宽度居中 */
+        .detail-text video {
+            width: 80%;
+            max-width: 800px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        /* iframe嵌入视频样式 */
+        .detail-text iframe {
+            width: 80%;
+            max-width: 800px;
+            height: 450px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        .video-container {
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 80%;
+            max-height: 500px;
+            background: #000;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ 导航栏 ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-star"></i>
+                红色精神
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cases.html">案例展示</a>
+                    </li>
+                    <li class="nav-item" id="nav-submit">
+                        <a class="nav-link" href="javascript:void(0);" onclick="handleSubmitClick()">我要投稿</a>
+                    </li>
+                    <li class="nav-item d-none" id="nav-admin">
+                        <a class="nav-link" href="javascript:void(0);" onclick="handleAdminClick()">后台管理</a>
+                    </li>
+                </ul>
+                <div id="auth-buttons" class="d-flex gap-2">
+                    <button type="button" class="btn btn-login btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i>登录
+                    </button>
+                    <button type="button" class="btn btn-register btn-sm" data-bs-toggle="modal"
+                        data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus me-1"></i>注册
+                    </button>
+                </div>
+                <div id="user-info" class="d-none align-items-center gap-2">
+                    <span class="text-light"><i class="fas fa-user-circle me-1"></i>你好，<strong
+                            id="display-username">用户</strong></span>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>退出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ 详情头部 ============ -->
+    <section class="detail-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+                    <li class="breadcrumb-item"><a href="cases.html">案例展示</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">案例详情</li>
+                </ol>
+            </nav>
+            <h1 class="detail-title" id="caseTitle">加载中...</h1>
+            <div class="detail-meta">
+                <span><i class="fas fa-folder"></i> <span id="caseCategory">--</span></span>
+                <span><i class="fas fa-user"></i> <span id="caseAuthor">--</span></span>
+                <span><i class="far fa-calendar-alt"></i> <span id="caseDate">--</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 详情内容 ============ -->
+    <section class="detail-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="detail-card">
+                        <img src="" alt="案例封面" class="detail-image" id="caseImage"
+                            onerror="this.src='https://placehold.co/1200x400/DE2910/FFFFFF?text=RedSpirit'">
+
+                        <div class="detail-body">
+                            <!-- 视频区域 -->
+                            <div class="video-container d-none" id="videoContainer">
+                                <video controls id="caseVideo">
+                                    <source src="" type="video/mp4">
+                                    您的浏览器不支持视频播放
+                                </video>
+                            </div>
+
+                            <!-- 正文内容 -->
+                            <div class="detail-text" id="caseContent">
+                                <p>加载中...</p>
+                            </div>
+
+                            <!-- 返回按钮 -->
+                            <div class="back-btn text-center">
+                                <a href="cases.html" class="btn btn-primary-red">
+                                    <i class="fas fa-arrow-left me-2"></i>返回案例列表
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-star"></i>
+                    红色精神实践展示平台
+                </div>
+                <div class="footer-links">
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系方式</a>
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 红色精神实践展示平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ 登录模态框 ============ -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="fas fa-user-circle me-2"></i>用户登录
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="请输入用户名"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="请输入密码"
+                                    required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="loginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">记住我</label>
+                            <a href="javascript:void(0);" class="float-end text-decoration-none forgot-password"
+                                onclick="showForgotPasswordModal()">忘记密码？</a>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>立即登录
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">还没有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#registerModal"
+                        data-bs-dismiss="modal">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 注册模态框 ============ -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>用户注册
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" novalidate>
+                        <div class="mb-3">
+                            <label for="regUsername" class="form-label">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="regUsername" placeholder="请输入用户名（3-16位）"
+                                    required minlength="3" maxlength="16">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">邮箱</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="regEmail" placeholder="请输入邮箱地址" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regPassword" placeholder="请输入密码（至少6位）"
+                                    required minlength="6">
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">确认密码</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="regConfirmPassword"
+                                    placeholder="请再次输入密码" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button"
+                                    data-target="regConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regRole" class="form-label">注册身份</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                                <select class="form-select" id="regRole" required>
+                                    <option value="user" selected>普通用户（可投稿）</option>
+                                    <option value="admin">管理员（可审核）</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                我已阅读并同意 <a href="terms.html" target="_blank">《用户协议》</a> 和 <a href="privacy.html"
+                                    target="_blank">《隐私政策》</a>
+                            </label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-red btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>立即注册
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <span class="text-muted">已有账号？</span>
+                    <a href="#" class="switch-modal" data-bs-toggle="modal" data-bs-target="#loginModal"
+                        data-bs-dismiss="modal">立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 忘记密码模态框 ============ -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">
+                        <i class="fas fa-key me-2"></i>忘记密码
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="关闭"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-database fa-3x text-primary mb-3"
+                        style="color: var(--primary-color) !important;"></i>
+                    <h5 class="mb-3">密码找回提示</h5>
+                    <p class="text-muted mb-3">这只是一个课程设计项目 😊</p>
+                    <p class="text-muted mb-2">如果您忘记了密码，可以：</p>
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span><i class="fas fa-check me-2 text-success"></i>直接去数据库查看您的账号信息</span>
+                        <span><i class="fas fa-redo me-2 text-info"></i>或者重新注册一个新账号</span>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary-red" data-bs-dismiss="modal">我知道了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle (国内CDN) -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.2/axios.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadCaseDetail();
+        });
+
+        async function loadCaseDetail() {
+            // 获取URL参数中的案例ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const caseId = urlParams.get('id');
+
+            if (!caseId) {
+                document.getElementById('caseTitle').textContent = '案例不存在';
+                document.getElementById('caseContent').innerHTML = '<p class="text-danger">无效的案例ID</p>';
+                return;
+            }
+
+            try {
+                const response = await axios.get(`/api/cases/${caseId}`);
+                const result = response.data;
+
+                if (result.code === 200 && result.data) {
+                    const caseData = result.data;
+
+                    // 填充页面数据
+                    document.getElementById('caseTitle').textContent = caseData.title;
+                    document.getElementById('caseCategory').textContent = caseData.category;
+                    document.getElementById('caseAuthor').textContent = caseData.authorName || '匿名';
+                    document.getElementById('caseDate').textContent = formatDate(caseData.createTime);
+
+                    // 封面图片
+                    const imgEl = document.getElementById('caseImage');
+                    imgEl.src = caseData.imgPath || 'https://placehold.co/1200x400/DE2910/FFFFFF?text=RedSpirit';
+                    imgEl.alt = caseData.title;
+
+                    // 视频
+                    if (caseData.videoPath) {
+                        document.getElementById('videoContainer').classList.remove('d-none');
+                        document.getElementById('caseVideo').querySelector('source').src = caseData.videoPath;
+                        document.getElementById('caseVideo').load();
+                    }
+
+                    // 正文内容 - 直接渲染富文本HTML
+                    const contentEl = document.getElementById('caseContent');
+                    const content = caseData.content || '';
+
+                    // 检查内容是否包含HTML标签
+                    if (content.includes('<') && content.includes('>')) {
+                        // 富文本内容，直接渲染HTML
+                        contentEl.innerHTML = content;
+                    } else {
+                        // 纯文本内容，将换行转换为段落
+                        const paragraphs = content.split('\n').filter(p => p.trim());
+                        contentEl.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+                    }
+
+                    // 更新页面标题
+                    document.title = `${caseData.title} - 红色精神实践展示平台`;
+                } else {
+                    document.getElementById('caseTitle').textContent = '案例不存在';
+                    document.getElementById('caseContent').innerHTML = '<p class="text-danger">该案例不存在或已被删除</p>';
+                }
+            } catch (error) {
+                console.error('加载案例详情失败:', error);
+                document.getElementById('caseTitle').textContent = '加载失败';
+                document.getElementById('caseContent').innerHTML = '<p class="text-danger">加载失败，请刷新页面重试</p>';
+            }
+        }
+
+        // 显示忘记密码模态框
+        function showForgotPasswordModal() {
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) {
+                loginModal.hide();
+            }
+            const forgotModal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+            forgotModal.show();
+        }
+    </script>
+</body>
+
+</html>
